@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infant Weight Percentile Calculator - WHO Growth Standards</title>
+    <meta name="description" content="Free infant weight percentile calculator using WHO growth standards. Calculate your baby's weight percentile for ages 0-24 months with interactive growth charts. Pediatric growth tracking made easy.">
+    <meta name="keywords" content="infant weight percentile, baby growth calculator, WHO growth standards, child development, pediatric growth charts, baby weight calculator, infant growth tracking, pediatric percentile, newborn weight, toddler weight, baby development">
+    <meta name="author" content="Infant Growth Calculator">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+    <meta name="distribution" content="global">
+    <meta name="rating" content="general">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://infant-growth-calculator.com">
+    <meta property="og:title" content="Infant Weight Percentile Calculator - WHO Growth Standards">
+    <meta property="og:description" content="Free infant weight percentile calculator using WHO growth standards. Calculate your baby's weight percentile for ages 0-24 months with interactive growth charts.">
+    <meta property="og:image" content="https://infant-growth-calculator.com/images/baby-growth-calculator.jpg">
+    <meta property="og:site_name" content="Infant Growth Calculator">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://infant-growth-calculator.com">
+    <meta property="twitter:title" content="Infant Weight Percentile Calculator - WHO Growth Standards">
+    <meta property="twitter:description" content="Free infant weight percentile calculator using WHO growth standards. Calculate your baby's weight percentile for ages 0-24 months.">
+    <meta property="twitter:image" content="https://infant-growth-calculator.com/images/baby-growth-calculator.jpg">
+    
+    <!-- Additional SEO Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="msapplication-TileColor" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Baby Growth Calculator">
+    
+    <link rel="canonical" href="https://infant-growth-calculator.com">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .weight-input-group {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            align-items: end;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .result h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .percentile {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+
+        .interpretation {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        .normal {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .low {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .high {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .chart-section {
+            margin-top: 30px;
+        }
+
+        .chart-section h4 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            pointer-events: none;
+            z-index: 1000;
+            display: none;
+        }
+
+        .chart-content {
+            position: relative;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #e1e5e9;
+            overflow: hidden;
+        }
+
+        .chart-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .chart-tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .chart-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .chart-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #growthChart {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #e1e5e9;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .chart-legend {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 3px;
+            display: inline-block;
+        }
+
+        .info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .info h4 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .info p {
+            color: #424242;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .info h5 {
+            color: #1976d2;
+            margin: 20px 0 10px 0;
+            font-size: 16px;
+        }
+        
+        .info ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .info li {
+            color: #424242;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+                max-width: 100%;
+            }
+            
+            .row {
+                grid-template-columns: 1fr;
+            }
+            
+            .weight-input-group {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            #growthChart {
+                width: 100% !important;
+                height: 250px !important;
+            }
+            
+            .chart-content {
+                padding: 10px;
+            }
+            
+            .chart-legend {
+                font-size: 12px;
+            }
+            
+            .legend-item {
+                font-size: 12px;
+            }
+            
+            .tooltip {
+                font-size: 12px;
+                padding: 8px 12px;
+                max-width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Infant Weight Percentile Calculator</h1>
+        
+        <form id="calculatorForm">
+            <div class="row">
+                <div class="form-group">
+                    <label for="birthDate">Birth Date:</label>
+                    <input type="date" id="birthDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="measurementDate">Measurement Date:</label>
+                    <input type="date" id="measurementDate" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="weight">Weight:</label>
+                <div class="weight-input-group">
+                    <input type="number" id="weight" min="0" step="0.1" required>
+                    <select id="weightUnit" required>
+                        <option value="kg">kg</option>
+                        <option value="lb">lb</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="gender">Gender:</label>
+                <select id="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            
+            <button type="submit">Calculate Percentile</button>
+        </form>
+        
+        <div id="result" class="result" style="display: none;">
+            <h3>Results</h3>
+            <div id="ageDisplay"></div>
+            <div id="percentileDisplay" class="percentile"></div>
+            <div id="interpretation" class="interpretation"></div>
+            
+            <div class="chart-section">
+                <h4>Growth Percentile Chart</h4>
+                <div class="chart-container">
+                    <div class="chart-tabs">
+                        <button class="chart-tab" onclick="showChart('male')">Male</button>
+                        <button class="chart-tab" onclick="showChart('female')">Female</button>
+                    </div> 
+                    <div class="chart-content">
+                        <canvas id="growthChart" width="500" height="300"></canvas>
+                                                 <div class="chart-legend">
+                             <div class="legend-item">
+                                 <span class="legend-color" style="background: #3b82f6;"></span>
+                                 <span>Percentile lines with labels on chart</span>
+                             </div>
+                             <div class="legend-item" id="currentPoint" style="display: none;">
+                                 <span class="legend-color" style="background: #ff0000;"></span>
+                                 <span>Current measurement (large red circle)</span>
+                             </div>
+                         </div>
+                        <div id="tooltip" class="tooltip" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info">
+            <h4>About Infant Weight Percentiles</h4>
+            <p>This free infant weight percentile calculator uses WHO (World Health Organization) growth standards for children 0-2 years old. Weight percentiles indicate how your baby's weight compares to other children of the same age and gender. A percentile of 50 means the child is at the median weight for their age.</p>
+            <p><strong>How to use:</strong> Enter your baby's birth date, measurement date, weight, and gender. The calculator will show your infant's weight percentile and display it on the interactive growth charts below.</p>
+            
+            <h5>Understanding Growth Percentiles</h5>
+            <ul>
+                <li><strong>3rd-10th percentile:</strong> Below average weight for age</li>
+                <li><strong>10th-25th percentile:</strong> Lower average weight for age</li>
+                <li><strong>25th-75th percentile:</strong> Normal weight range for age</li>
+                <li><strong>75th-90th percentile:</strong> Higher average weight for age</li>
+                <li><strong>90th-97th percentile:</strong> Above average weight for age</li>
+            </ul>
+            
+            <p><strong>Important:</strong> This calculator is for informational purposes only. Always consult with your pediatrician for professional medical advice about your child's growth and development.</p>
+        </div>
+        
+        <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Infant Weight Percentile Calculator",
+            "description": "Free infant weight percentile calculator using WHO growth standards for babies 0-24 months with interactive growth charts",
+            "url": "https://infant-growth-calculator.com",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript. Requires HTML5.",
+            "softwareVersion": "1.0",
+            "featureList": [
+                "WHO Growth Standards",
+                "Interactive Growth Charts", 
+                "Percentile Calculation",
+                "Mobile Responsive",
+                "Real-time Results"
+            ],
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD",
+                "availability": "https://schema.org/InStock"
+            },
+            "author": {
+                "@type": "Organization",
+                "name": "Infant Growth Calculator",
+                "url": "https://infant-growth-calculator.com"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Infant Growth Calculator",
+                "url": "https://infant-growth-calculator.com"
+            },
+            "mainEntity": {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "How to calculate infant weight percentile?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Enter your baby's birth date, measurement date, weight, and gender. The calculator uses WHO growth standards to determine the weight percentile for babies 0-24 months old."
+                        }
+                    },
+                    {
+                        "@type": "Question", 
+                        "name": "What are WHO growth standards?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "WHO growth standards are international references for child growth based on healthy breastfed infants from diverse ethnic backgrounds and cultural settings."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "What does percentile mean?",
+                        "acceptedAnswer": {
+                            "@type": "Answer", 
+                            "text": "A percentile indicates how your child's weight compares to other children of the same age and gender. A 50th percentile means the child is at the median weight for their age."
+                        }
+                    }
+                ]
+            }
+        }
+        </script>
+    </div>
+
+    <script>
+        // WHO Growth Standards Data (simplified for 0-24 months)
+        const growthData = {
+            male: {
+                0: { p3: 2.5, p10: 2.9, p25: 3.3, p50: 3.6, p75: 4.0, p90: 4.4, p97: 4.8 },
+                1: { p3: 3.4, p10: 3.9, p25: 4.3, p50: 4.7, p75: 5.1, p90: 5.6, p97: 6.1 },
+                2: { p3: 4.3, p10: 4.9, p25: 5.4, p50: 5.9, p75: 6.4, p90: 7.0, p97: 7.6 },
+                3: { p3: 5.0, p10: 5.7, p25: 6.2, p50: 6.8, p75: 7.4, p90: 8.0, p97: 8.7 },
+                4: { p3: 5.6, p10: 6.3, p25: 6.9, p50: 7.5, p75: 8.1, p90: 8.8, p97: 9.5 },
+                5: { p3: 6.1, p10: 6.8, p25: 7.4, p50: 8.0, p75: 8.6, p90: 9.3, p97: 10.0 },
+                6: { p3: 6.5, p10: 7.2, p25: 7.8, p50: 8.4, p75: 9.0, p90: 9.7, p97: 10.4 },
+                7: { p3: 6.8, p10: 7.5, p25: 8.1, p50: 8.7, p75: 9.3, p90: 10.0, p97: 10.7 },
+                8: { p3: 7.1, p10: 7.8, p25: 8.4, p50: 9.0, p75: 9.6, p90: 10.3, p97: 11.0 },
+                9: { p3: 7.3, p10: 8.0, p25: 8.6, p50: 9.2, p75: 9.8, p90: 10.5, p97: 11.2 },
+                10: { p3: 7.5, p10: 8.2, p25: 8.8, p50: 9.4, p75: 10.0, p90: 10.7, p97: 11.4 },
+                11: { p3: 7.7, p10: 8.4, p25: 9.0, p50: 9.6, p75: 10.2, p90: 10.9, p97: 11.6 },
+                12: { p3: 7.8, p10: 8.5, p25: 9.1, p50: 9.7, p75: 10.3, p90: 11.0, p97: 11.7 },
+                13: { p3: 7.9, p10: 8.6, p25: 9.2, p50: 9.8, p75: 10.4, p90: 11.1, p97: 11.8 },
+                14: { p3: 8.0, p10: 8.7, p25: 9.3, p50: 9.9, p75: 10.5, p90: 11.2, p97: 11.9 },
+                15: { p3: 8.1, p10: 8.8, p25: 9.4, p50: 10.0, p75: 10.6, p90: 11.3, p97: 12.0 },
+                16: { p3: 8.2, p10: 8.9, p25: 9.5, p50: 10.1, p75: 10.7, p90: 11.4, p97: 12.1 },
+                17: { p3: 8.3, p10: 9.0, p25: 9.6, p50: 10.2, p75: 10.8, p90: 11.5, p97: 12.2 },
+                18: { p3: 8.4, p10: 9.1, p25: 9.7, p50: 10.3, p75: 10.9, p90: 11.6, p97: 12.3 },
+                19: { p3: 8.5, p10: 9.2, p25: 9.8, p50: 10.4, p75: 11.0, p90: 11.7, p97: 12.4 },
+                20: { p3: 8.6, p10: 9.3, p25: 9.9, p50: 10.5, p75: 11.1, p90: 11.8, p97: 12.5 },
+                21: { p3: 8.7, p10: 9.4, p25: 10.0, p50: 10.6, p75: 11.2, p90: 11.9, p97: 12.6 },
+                22: { p3: 8.8, p10: 9.5, p25: 10.1, p50: 10.7, p75: 11.3, p90: 12.0, p97: 12.7 },
+                23: { p3: 8.9, p10: 9.6, p25: 10.2, p50: 10.8, p75: 11.4, p90: 12.1, p97: 12.8 },
+                24: { p3: 9.0, p10: 9.7, p25: 10.3, p50: 10.9, p75: 11.5, p90: 12.2, p97: 12.9 }
+            },
+            female: {
+                0: { p3: 2.4, p10: 2.8, p25: 3.2, p50: 3.5, p75: 3.9, p90: 4.3, p97: 4.7 },
+                1: { p3: 3.2, p10: 3.7, p25: 4.1, p50: 4.5, p75: 4.9, p90: 5.4, p97: 5.9 },
+                2: { p3: 4.0, p10: 4.6, p25: 5.1, p50: 5.6, p75: 6.1, p90: 6.7, p97: 7.3 },
+                3: { p3: 4.6, p10: 5.3, p25: 5.8, p50: 6.4, p75: 7.0, p90: 7.6, p97: 8.3 },
+                4: { p3: 5.1, p10: 5.8, p25: 6.4, p50: 7.0, p75: 7.6, p90: 8.3, p97: 9.0 },
+                5: { p3: 5.5, p10: 6.2, p25: 6.8, p50: 7.4, p75: 8.0, p90: 8.7, p97: 9.4 },
+                6: { p3: 5.8, p10: 6.5, p25: 7.1, p50: 7.7, p75: 8.3, p90: 9.0, p97: 9.7 },
+                7: { p3: 6.1, p10: 6.8, p25: 7.4, p50: 8.0, p75: 8.6, p90: 9.3, p97: 10.0 },
+                8: { p3: 6.3, p10: 7.0, p25: 7.6, p50: 8.2, p75: 8.8, p90: 9.5, p97: 10.2 },
+                9: { p3: 6.5, p10: 7.2, p25: 7.8, p50: 8.4, p75: 9.0, p90: 9.7, p97: 10.4 },
+                10: { p3: 6.7, p10: 7.4, p25: 8.0, p50: 8.6, p75: 9.2, p90: 9.9, p97: 10.6 },
+                11: { p3: 6.9, p10: 7.6, p25: 8.2, p50: 8.8, p75: 9.4, p90: 10.1, p97: 10.8 },
+                12: { p3: 7.0, p10: 7.7, p25: 8.3, p50: 8.9, p75: 9.5, p90: 10.2, p97: 10.9 },
+                13: { p3: 7.1, p10: 7.8, p25: 8.4, p50: 9.0, p75: 9.6, p90: 10.3, p97: 11.0 },
+                14: { p3: 7.2, p10: 7.9, p25: 8.5, p50: 9.1, p75: 9.7, p90: 10.4, p97: 11.1 },
+                15: { p3: 7.3, p10: 8.0, p25: 8.6, p50: 9.2, p75: 9.8, p90: 10.5, p97: 11.2 },
+                16: { p3: 7.4, p10: 8.1, p25: 8.7, p50: 9.3, p75: 9.9, p90: 10.6, p97: 11.3 },
+                17: { p3: 7.5, p10: 8.2, p25: 8.8, p50: 9.4, p75: 10.0, p90: 10.7, p97: 11.4 },
+                18: { p3: 7.6, p10: 8.3, p25: 8.9, p50: 9.5, p75: 10.1, p90: 10.8, p97: 11.5 },
+                19: { p3: 7.7, p10: 8.4, p25: 9.0, p50: 9.6, p75: 10.2, p90: 10.9, p97: 11.6 },
+                20: { p3: 7.8, p10: 8.5, p25: 9.1, p50: 9.7, p75: 10.3, p90: 11.0, p97: 11.7 },
+                21: { p3: 7.9, p10: 8.6, p25: 9.2, p50: 9.8, p75: 10.4, p90: 11.1, p97: 11.8 },
+                22: { p3: 8.0, p10: 8.7, p25: 9.3, p50: 9.9, p75: 10.5, p90: 11.2, p97: 11.9 },
+                23: { p3: 8.1, p10: 8.8, p25: 9.4, p50: 10.0, p75: 10.6, p90: 11.3, p97: 12.0 },
+                24: { p3: 8.2, p10: 8.9, p25: 9.5, p50: 10.1, p75: 10.7, p90: 11.4, p97: 12.1 }
+            }
+        };
+
+        function calculateAgeInMonths(birthDate, measurementDate) {
+            const birth = new Date(birthDate);
+            const measurement = new Date(measurementDate);
+            
+            if (measurement < birth) {
+                return null;
+            }
+            
+            const diffTime = measurement - birth;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            const ageInMonths = diffDays / 30.44; // Average days per month
+            
+            return ageInMonths;
+        }
+
+        function convertWeightToKg(weight, unit) {
+            if (unit === 'lb') {
+                return weight * 0.453592; // Convert pounds to kilograms
+            }
+            return weight; // Already in kg
+        }
+
+        function calculatePercentile(age, weight, gender) {
+            const ageKey = Math.floor(age);
+            if (!growthData[gender] || !growthData[gender][ageKey]) {
+                return null;
+            }
+
+            const standards = growthData[gender][ageKey];
+            
+            // Find the percentile using linear interpolation
+            if (weight <= standards.p3) return 3;
+            if (weight <= standards.p10) return interpolate(standards.p3, 3, standards.p10, 10, weight);
+            if (weight <= standards.p25) return interpolate(standards.p10, 10, standards.p25, 25, weight);
+            if (weight <= standards.p50) return interpolate(standards.p25, 25, standards.p50, 50, weight);
+            if (weight <= standards.p75) return interpolate(standards.p50, 50, standards.p75, 75, weight);
+            if (weight <= standards.p90) return interpolate(standards.p75, 75, standards.p90, 90, weight);
+            if (weight <= standards.p97) return interpolate(standards.p90, 90, standards.p97, 97, weight);
+            
+            return 97;
+        }
+
+        function interpolate(x1, y1, x2, y2, x) {
+            return y1 + (y2 - y1) * (x - x1) / (x2 - x1);
+        }
+
+        function getInterpretation(percentile) {
+            return `Weight is at the ${percentile.toFixed(1)}th percentile.`;
+        }
+
+        function getInterpretationClass(percentile) {
+            return "normal";
+        }
+
+        function formatAge(ageInMonths) {
+            const years = Math.floor(ageInMonths / 12);
+            const months = Math.floor(ageInMonths % 12);
+            const days = Math.floor((ageInMonths % 1) * 30.44);
+            
+            let ageString = "";
+            if (years > 0) {
+                ageString += `${years} year${years > 1 ? 's' : ''}`;
+                if (months > 0) {
+                    ageString += `, ${months} month${months > 1 ? 's' : ''}`;
+                }
+            } else if (months > 0) {
+                ageString += `${months} month${months > 1 ? 's' : ''}`;
+                if (days > 0) {
+                    ageString += `, ${days} day${days > 1 ? 's' : ''}`;
+                }
+            } else {
+                ageString += `${days} day${days > 1 ? 's' : ''}`;
+            }
+            
+            return ageString;
+        }
+
+        document.getElementById('calculatorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const birthDate = document.getElementById('birthDate').value;
+            const measurementDate = document.getElementById('measurementDate').value;
+            const weight = parseFloat(document.getElementById('weight').value);
+            const weightUnit = document.getElementById('weightUnit').value;
+            const gender = document.getElementById('gender').value;
+            
+            if (!birthDate || !measurementDate) {
+                alert('Please enter both birth date and measurement date.');
+                return;
+            }
+            
+            const ageInMonths = calculateAgeInMonths(birthDate, measurementDate);
+            
+            if (ageInMonths === null) {
+                alert('Measurement date must be after birth date.');
+                return;
+            }
+            
+            if (ageInMonths < 0 || ageInMonths > 24) {
+                alert('This calculator is designed for infants 0-24 months old.');
+                return;
+            }
+            
+            if (weight <= 0) {
+                alert('Please enter a valid weight.');
+                return;
+            }
+            
+            const weightInKg = convertWeightToKg(weight, weightUnit);
+            const percentile = calculatePercentile(ageInMonths, weightInKg, gender);
+            
+            if (percentile === null) {
+                alert('Unable to calculate percentile. Please check your inputs.');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('result');
+            const ageDisplay = document.getElementById('ageDisplay');
+            const percentileDisplay = document.getElementById('percentileDisplay');
+            const interpretation = document.getElementById('interpretation');
+            
+            ageDisplay.innerHTML = `<strong>Age:</strong> ${formatAge(ageInMonths)} (${ageInMonths.toFixed(1)} months)`;
+            percentileDisplay.textContent = `${percentile.toFixed(1)}th percentile`;
+            interpretation.textContent = getInterpretation(percentile);
+            interpretation.className = `interpretation ${getInterpretationClass(percentile)}`;
+            
+            resultDiv.style.display = 'block';
+            
+            // Show the appropriate chart based on gender
+            showChart(gender);
+            
+            // Plot the current measurement point
+            plotCurrentMeasurement(ageInMonths, weightInKg, gender);
+        });
+
+        function showChart(gender) {
+            // Update tab states
+            document.querySelectorAll('.chart-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Find and activate the correct tab
+            const tabs = document.querySelectorAll('.chart-tab');
+            if (gender === 'male') {
+                tabs[0].classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+            }
+            
+            // Draw the chart for the selected gender
+            drawGrowthChart(gender);
+            
+            // Hide current measurement legend
+            document.getElementById('currentPoint').style.display = 'none';
+        }
+
+        function drawGrowthChart(gender) {
+            const canvas = document.getElementById('growthChart');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const data = growthData[gender];
+            const ages = Object.keys(data).map(Number);
+            const percentiles = ['p3', 'p10', 'p25', 'p50', 'p75', 'p90', 'p97'];
+            const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'];
+            
+            // Set up chart dimensions
+            const margin = { top: 20, right: 20, bottom: 40, left: 50 };
+            const width = canvas.width - margin.left - margin.right;
+            const height = canvas.height - margin.top - margin.bottom;
+            
+            // Find min/max values for scaling
+            let minWeight = Infinity, maxWeight = 0;
+            ages.forEach(age => {
+                percentiles.forEach(p => {
+                    const weight = data[age][p];
+                    minWeight = Math.min(minWeight, weight);
+                    maxWeight = Math.max(maxWeight, weight);
+                });
+            });
+            
+            // Add padding to scale
+            const weightRange = maxWeight - minWeight;
+            minWeight -= weightRange * 0.1;
+            maxWeight += weightRange * 0.1;
+            
+            // Scale functions
+            const xScale = (age) => margin.left + (age / 24) * width;
+            const yScale = (weight) => margin.top + height - ((weight - minWeight) / (maxWeight - minWeight)) * height;
+            
+            // Draw grid lines
+            ctx.strokeStyle = '#f0f0f0';
+            ctx.lineWidth = 1;
+            
+            // Vertical grid lines (age)
+            for (let i = 0; i <= 24; i += 6) {
+                const x = xScale(i);
+                ctx.beginPath();
+                ctx.moveTo(x, margin.top);
+                ctx.lineTo(x, margin.top + height);
+                ctx.stroke();
+            }
+            
+            // Horizontal grid lines (weight)
+            const weightSteps = 5;
+            for (let i = 0; i <= weightSteps; i++) {
+                const weight = minWeight + (i / weightSteps) * (maxWeight - minWeight);
+                const y = yScale(weight);
+                ctx.beginPath();
+                ctx.moveTo(margin.left, y);
+                ctx.lineTo(margin.left + width, y);
+                ctx.stroke();
+            }
+            
+                         // Draw percentile lines
+             percentiles.forEach((percentile, index) => {
+                 ctx.strokeStyle = colors[index];
+                 ctx.lineWidth = 2;
+                 ctx.beginPath();
+                 
+                 let firstPoint = true;
+                 ages.forEach(age => {
+                     const weight = data[age][percentile];
+                     const x = xScale(age);
+                     const y = yScale(weight);
+                     
+                     if (firstPoint) {
+                         ctx.moveTo(x, y);
+                         firstPoint = false;
+                     } else {
+                         ctx.lineTo(x, y);
+                     }
+                 });
+                 ctx.stroke();
+                 
+                                   // Add percentile label at the end of the line
+                  const lastAge = ages[ages.length - 1];
+                  const lastWeight = data[lastAge][percentile];
+                  const labelX = xScale(lastAge) - 25; // Move labels to the left to avoid cutoff
+                  const labelY = yScale(lastWeight);
+                  
+                  // Draw background for label
+                  const percentileNames = ['3rd', '10th', '25th', '50th', '75th', '90th', '97th'];
+                  const labelText = percentileNames[index];
+                  ctx.font = 'bold 12px Arial';
+                  const textMetrics = ctx.measureText(labelText);
+                  const labelWidth = textMetrics.width + 8;
+                  const labelHeight = 16;
+                  
+                  // Only draw label if it fits within canvas bounds
+                  if (labelX + labelWidth < canvas.width - 10) {
+                      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                      ctx.fillRect(labelX, labelY - labelHeight/2, labelWidth, labelHeight);
+                      
+                      // Draw label text
+                      ctx.fillStyle = colors[index];
+                      ctx.textAlign = 'left';
+                      ctx.fillText(labelText, labelX + 4, labelY + 4);
+                  }
+             });
+            
+            // Draw axes
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            
+            // X-axis
+            ctx.beginPath();
+            ctx.moveTo(margin.left, margin.top + height);
+            ctx.lineTo(margin.left + width, margin.top + height);
+            ctx.stroke();
+            
+            // Y-axis
+            ctx.beginPath();
+            ctx.moveTo(margin.left, margin.top);
+            ctx.lineTo(margin.left, margin.top + height);
+            ctx.stroke();
+            
+            // Draw axis labels
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            
+            // X-axis labels (age)
+            for (let i = 0; i <= 24; i += 6) {
+                const x = xScale(i);
+                ctx.fillText(`${i}m`, x, margin.top + height + 20);
+            }
+            
+            // Y-axis labels (weight)
+            ctx.textAlign = 'right';
+            for (let i = 0; i <= weightSteps; i++) {
+                const weight = minWeight + (i / weightSteps) * (maxWeight - minWeight);
+                const y = yScale(weight);
+                ctx.fillText(weight.toFixed(1), margin.left - 10, y + 4);
+            }
+            
+            // Chart title
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText(`Weight-for-Age Percentiles (${gender === 'male' ? 'Boys' : 'Girls'})`, canvas.width / 2, 15);
+            
+            // Store chart data for click detection
+            canvas.chartData = {
+                gender: gender,
+                data: data,
+                ages: ages,
+                percentiles: percentiles,
+                colors: colors,
+                margin: margin,
+                width: width,
+                height: height,
+                minWeight: minWeight,
+                maxWeight: maxWeight,
+                xScale: xScale,
+                yScale: yScale
+            };
+        }
+
+        function plotCurrentMeasurement(age, weight, gender) {
+            const canvas = document.getElementById('growthChart');
+            const ctx = canvas.getContext('2d');
+            
+            const data = growthData[gender];
+            const ages = Object.keys(data).map(Number);
+            const percentiles = ['p3', 'p10', 'p25', 'p50', 'p75', 'p90', 'p97'];
+            
+            // Set up chart dimensions (same as drawGrowthChart)
+            const margin = { top: 20, right: 20, bottom: 40, left: 50 };
+            const width = canvas.width - margin.left - margin.right;
+            const height = canvas.height - margin.top - margin.bottom;
+            
+            // Find min/max values for scaling
+            let minWeight = Infinity, maxWeight = 0;
+            ages.forEach(ageKey => {
+                percentiles.forEach(p => {
+                    const weightValue = data[ageKey][p];
+                    minWeight = Math.min(minWeight, weightValue);
+                    maxWeight = Math.max(maxWeight, weightValue);
+                });
+            });
+            
+            // Add padding to scale
+            const weightRange = maxWeight - minWeight;
+            minWeight -= weightRange * 0.1;
+            maxWeight += weightRange * 0.1;
+            
+            // Scale functions
+            const xScale = (ageValue) => margin.left + (ageValue / 24) * width;
+            const yScale = (weightValue) => margin.top + height - ((weightValue - minWeight) / (maxWeight - minWeight)) * height;
+            
+            // Plot the current measurement point
+            const x = xScale(age);
+            const y = yScale(weight);
+            
+                         // Draw a very large, prominent red circle for the current measurement
+             ctx.fillStyle = '#ff0000';
+             ctx.beginPath();
+             ctx.arc(x, y, 35, 0, 2 * Math.Pi);
+             ctx.fill();
+             
+             // Draw a thick white border
+             ctx.strokeStyle = 'white';
+             ctx.lineWidth = 6;
+             ctx.stroke();
+             
+             // Draw a black outline for extra visibility
+             ctx.strokeStyle = '#000000';
+             ctx.lineWidth = 4;
+             ctx.stroke();
+            
+            // Show the current point in legend
+            document.getElementById('currentPoint').style.display = 'flex';
+        }
+
+        // Set default dates
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const currentYear = today.getFullYear();
+            
+            // Set measurement date to today
+            document.getElementById('measurementDate').value = today.toISOString().split('T')[0];
+            
+            // Set birth date to January 1st of current year
+            const birthDate = new Date(currentYear, 0, 1); // January 1st of current year
+            document.getElementById('birthDate').value = birthDate.toISOString().split('T')[0];
+            
+            // Add click event listener to chart
+            const canvas = document.getElementById('growthChart');
+            const tooltip = document.getElementById('tooltip');
+            
+            canvas.addEventListener('click', function(e) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                if (!canvas.chartData) return;
+                
+                const { margin, width, height, xScale, yScale, data, ages, percentiles, minWeight, maxWeight } = canvas.chartData;
+                
+                // Check if click is within chart area
+                if (x < margin.left || x > margin.left + width || 
+                    y < margin.top || y > margin.top + height) {
+                    tooltip.style.display = 'none';
+                    return;
+                }
+                
+                // Find closest age and weight
+                const clickedAge = ((x - margin.left) / width) * 24;
+                const clickedWeight = maxWeight - ((y - margin.top) / height) * (maxWeight - minWeight);
+                
+                // Find the closest percentile line
+                const ageKey = Math.floor(clickedAge);
+                if (ageKey < 0 || ageKey > 24 || !data[ageKey]) return;
+                
+                const standards = data[ageKey];
+                let closestPercentile = null;
+                let minDistance = Infinity;
+                
+                percentiles.forEach((percentile, index) => {
+                    const weight = standards[percentile];
+                    const distance = Math.abs(weight - clickedWeight);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closestPercentile = { percentile, weight, index };
+                    }
+                });
+                
+                if (closestPercentile) {
+                    const percentileNames = ['3rd', '10th', '25th', '50th', '75th', '90th', '97th'];
+                    const colors = ['#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#06b6d4', '#84cc16'];
+                    
+                    // Create a more detailed tooltip
+                    const tooltipText = `
+                        <div style="font-weight: bold; margin-bottom: 5px;">${percentileNames[closestPercentile.index]} Percentile</div>
+                        <div>Weight: ${closestPercentile.weight.toFixed(1)} kg</div>
+                        <div>Age: ${ageKey} months</div>
+                    `;
+                    
+                    tooltip.innerHTML = tooltipText;
+                    tooltip.style.left = (e.clientX + 10) + 'px';
+                    tooltip.style.top = (e.clientY - 50) + 'px';
+                    tooltip.style.display = 'block';
+                    tooltip.style.background = colors[closestPercentile.index];
+                    tooltip.style.color = 'white';
+                    tooltip.style.fontWeight = 'bold';
+                    tooltip.style.padding = '12px 16px';
+                    tooltip.style.borderRadius = '8px';
+                    tooltip.style.fontSize = '14px';
+                    tooltip.style.lineHeight = '1.4';
+                    
+                    // Hide tooltip after 4 seconds
+                    setTimeout(() => {
+                        tooltip.style.display = 'none';
+                    }, 4000);
+                }
+            });
+            
+            // Hide tooltip when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!canvas.contains(e.target)) {
+                    tooltip.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
+</html> 
